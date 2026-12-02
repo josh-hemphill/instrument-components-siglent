@@ -11,10 +11,10 @@ permissions:
   actions: read
 jobs:
   sdk:
-    uses: josh-hemphill/instrument-components/.github/workflows/driver-sdk.yml@05fc89774eff44b469f96458e789d49a68862e1a
+    uses: josh-hemphill/instrument-components/.github/workflows/driver-sdk.yml@9aa34cf6740baf3671eb6d84864e9fe16aca80ae
     with:
       source_repository: josh-hemphill/instrument-components
-      source_ref: 05fc89774eff44b469f96458e789d49a68862e1a
+      source_ref: 9aa34cf6740baf3671eb6d84864e9fe16aca80ae
   package:
     needs: sdk
-    uses: josh-hemphill/instrument-components/.github/workflows/driver-package-bootstrap.yml@05fc89774eff44b469f96458e789d49a68862e1a
+    uses: josh-hemphill/instrument-components/.github/workflows/driver-package-bootstrap.yml@9aa34cf6740baf3671eb6d84864e9fe16aca80ae
