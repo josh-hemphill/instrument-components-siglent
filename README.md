@@ -1,17 +1,18 @@
 # Instrument Components Siglent drivers
 
 Independently packaged Rust (`instrument-driver-siglent`) and .NET (`InstrumentComponents.Drivers.Siglent`)
-source-derived profiles, coordinated release target `0.3.0-alpha.1`. Check registries and the matching release for availability;
+source-derived profiles, coordinated development candidate `0.4.0-alpha.1`. This candidate is not yet published;
+use these commands only after its coordinated release is available. Check registries for availability;
 no devices in this library have physical bench validation yet.
 
-## Install and try the preview
+## Install the candidate after publication
 
 ```sh
-cargo add instrument-driver-siglent@=0.3.0-alpha.1
-dotnet add package InstrumentComponents.Drivers.Siglent --version "[0.3.0-alpha.1]"
+cargo add instrument-driver-siglent@=0.4.0-alpha.1
+dotnet add package InstrumentComponents.Drivers.Siglent --version "[0.4.0-alpha.1]"
 ```
 
-Use the [complete hardware-free Rust/C# guide](https://github.com/josh-hemphill/instrument-components/blob/v0.3.0-alpha.1/docs-site/docs/getting-started.md) before connecting equipment. It uses exact public package versions and an in-memory development connector. Select this family's factories explicitly; adding a package never probes or opens hardware. The [release source tag](https://github.com/josh-hemphill/instrument-components-siglent/tree/driver-v0.3.0-alpha.1) selects the coordinated release once published; the latest branch contains ongoing development.
+Use the [candidate integration guide](https://github.com/josh-hemphill/instrument-components/blob/c4b48f366f34a6718c7770ef54120edd6f1b165d/docs-site/docs/csharp/extended-capability-migration.md) with the matching 0.4 SDK. The [published 0.3 hardware-free Rust/C# guide](https://github.com/josh-hemphill/instrument-components/blob/v0.3.0-alpha.1/docs-site/docs/getting-started.md) applies only to the older 0.3 package set. Select this family's factories explicitly; adding a package never probes or opens hardware. The [candidate source branch](https://github.com/josh-hemphill/instrument-components-siglent/tree/feature/extended-instrument-capabilities) contains this development candidate; select an immutable release tag or commit when it is published.
 
 
 Models and aliases are passive hints carried forward from main commit
@@ -73,6 +74,6 @@ Use a `ConnectionBinding` containing the canonical driver ID, exact endpoint and
 
 The committed exact wire cases now execute through endpoint bindings, including sparse channel IDs, per-operation transport failures and closed-handle checks. Source evidence remains distinct from physical evidence. All model hints in this repository are in initial scope; physical validation is pending.
 
-## Coordinated 0.3 release
+## Release history and current candidate
 
-The 0.3.0-alpha.1 distribution includes the current merged software implementation and uses exact matching SDK dependencies. The 0.2 exclusions and historical proof records above describe that earlier release. New device additions remain hardware-unvalidated and require explicit commissioning/configuration. Core production packages do not bundle this driver. Release workflows run Windows/Linux x64 and .NET 8/10 package consumers; the Keysight release runs the final all-five public composition gate.
+The published 0.3.0-alpha.1 distribution predates this candidate. The current 0.4.0-alpha.1 development packages require the exact matching 0.4.0-alpha.1 SDK and are not yet a public distribution. The 0.2 exclusions and historical proof records above describe that earlier release. New device additions remain hardware-unvalidated and require explicit commissioning/configuration. Core production packages do not bundle this driver. Release workflows run Windows/Linux x64 and .NET 8/10 package consumers; the Keysight release runs the final all-five public composition gate.
