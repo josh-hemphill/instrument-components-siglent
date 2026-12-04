@@ -2,6 +2,8 @@
 
 Preview release candidate **0.4.0-alpha.2** targets the exact matching SDK. The implementation is unchanged from0.4.0-alpha.1; this candidate refreshes SDK dependency pins. Check the versioned prerelease for actual public availability; hardware remains unvalidated.
 
+Use the [0.4.0-alpha.2 integration handoff](https://github.com/josh-hemphill/instrument-components/blob/v0.4.0-alpha.2/docs/releases/0.4.0-alpha.2/INTEGRATION.md) and its public cohort manifest after release gates finish.
+
 Independently packaged Rust (`instrument-driver-siglent`) and .NET (`InstrumentComponents.Drivers.Siglent`)
 source-derived profiles. Published0.4.0-alpha.1 is the baseline; candidate0.4.0-alpha.2 refreshes its exact SDK dependencies.
 Use the candidate commands only after its versioned prerelease is available;
@@ -78,4 +80,4 @@ The committed exact wire cases now execute through endpoint bindings, including 
 
 ## Release history and current candidate
 
-The published 0.3.0-alpha.1 distribution predates this candidate. The current 0.4.0-alpha.1 development packages require the exact matching 0.4.0-alpha.1 SDK and are not yet a public distribution. The 0.2 exclusions and historical proof records above describe that earlier release. New device additions remain hardware-unvalidated and require explicit commissioning/configuration. Core production packages do not bundle this driver. Release workflows run Windows/Linux x64 and .NET 8/10 package consumers; the Keysight release runs the final all-five public composition gate.
+The published 0.3.0-alpha.1 distribution predates this candidate. Published0.4.0-alpha.1 is the prior baseline. The0.4.0-alpha.2 candidate refreshes the exact matching SDK; consult its versioned release for actual availability. The 0.2 exclusions and historical proof records above describe that earlier release. New device additions remain hardware-unvalidated and require explicit commissioning/configuration. Core production packages do not bundle this driver. Release workflows run Windows/Linux x64 and .NET 8/10 package consumers; the Keysight release runs the final all-five public composition gate.
