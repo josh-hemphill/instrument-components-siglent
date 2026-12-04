@@ -1,15 +1,17 @@
 # Instrument Components Siglent drivers
 
+Preview release candidate **0.4.0-alpha.2** targets the exact matching SDK. The implementation is unchanged from0.4.0-alpha.1; this candidate refreshes SDK dependency pins. Check the versioned prerelease for actual public availability; hardware remains unvalidated.
+
 Independently packaged Rust (`instrument-driver-siglent`) and .NET (`InstrumentComponents.Drivers.Siglent`)
-source-derived profiles, coordinated development candidate `0.4.0-alpha.1`. This candidate is not yet published;
-use these commands only after its coordinated release is available. Check registries for availability;
+source-derived profiles. Published0.4.0-alpha.1 is the baseline; candidate0.4.0-alpha.2 refreshes its exact SDK dependencies.
+Use the candidate commands only after its versioned prerelease is available;
 no devices in this library have physical bench validation yet.
 
 ## Install the candidate after publication
 
 ```sh
-cargo add instrument-driver-siglent@=0.4.0-alpha.1
-dotnet add package InstrumentComponents.Drivers.Siglent --version "[0.4.0-alpha.1]"
+cargo add instrument-driver-siglent@=0.4.0-alpha.2
+dotnet add package InstrumentComponents.Drivers.Siglent --version "[0.4.0-alpha.2]"
 ```
 
 Use the [candidate integration guide](https://github.com/josh-hemphill/instrument-components/blob/c4b48f366f34a6718c7770ef54120edd6f1b165d/docs-site/docs/csharp/extended-capability-migration.md) with the matching 0.4 SDK. The [published 0.3 hardware-free Rust/C# guide](https://github.com/josh-hemphill/instrument-components/blob/v0.3.0-alpha.1/docs-site/docs/getting-started.md) applies only to the older 0.3 package set. Select this family's factories explicitly; adding a package never probes or opens hardware. The [candidate source branch](https://github.com/josh-hemphill/instrument-components-siglent/tree/feature/extended-instrument-capabilities) contains this development candidate; select an immutable release tag or commit when it is published.
