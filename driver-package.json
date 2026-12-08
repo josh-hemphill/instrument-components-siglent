@@ -3,6 +3,6 @@
   "rustPackage": "instrument-driver-siglent",
   "nugetPackage": "InstrumentComponents.Drivers.Siglent",
   "dotnetProject": "dotnet/InstrumentComponents.Drivers.Siglent/InstrumentComponents.Drivers.Siglent.csproj",
-  "version": "0.4.0-alpha.2",
+  "version": "0.4.0-alpha.3",
   "hardwareValidated": false
 }
