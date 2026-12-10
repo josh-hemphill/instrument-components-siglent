@@ -1,32 +1,30 @@
 # Instrument Components Siglent drivers
 
-Preview release candidate **0.4.0-alpha.3** uses the exact matching Instrument Components SDK. The published **0.4.0-alpha.2** release is the previous baseline. Hardware verification is pending.
+**0.4.0-alpha.3** is published for Rust and .NET. Use the matching Instrument
+Components SDK. Physical hardware verification is pending. [GitHub prerelease](https://github.com/josh-hemphill/instrument-components-siglent/releases/tag/driver-v0.4.0-alpha.3)
 
-Use the versioned release to verify availability before installing. See the [0.4.0-alpha.2 integration handoff](https://github.com/josh-hemphill/instrument-components/blob/v0.4.0-alpha.2/docs/releases/0.4.0-alpha.2/INTEGRATION.md) for earlier installations.
-
-## Install the candidate after publication
+## Install the published preview
 
 ```sh
 cargo add instrument-driver-siglent@=0.4.0-alpha.3
 dotnet add package InstrumentComponents.Drivers.Siglent --version "[0.4.0-alpha.3]"
 ```
 
-Use the [candidate integration guide](https://github.com/josh-hemphill/instrument-components/blob/c4b48f366f34a6718c7770ef54120edd6f1b165d/docs-site/docs/csharp/extended-capability-migration.md) with the matching 0.4 SDK. The [published 0.3 hardware-free Rust/C# guide](https://github.com/josh-hemphill/instrument-components/blob/v0.3.0-alpha.1/docs-site/docs/getting-started.md) applies only to the older 0.3 package set. Select this family's factories explicitly; adding a package never probes or opens hardware. The [candidate source branch](https://github.com/josh-hemphill/instrument-components-siglent/tree/feature/extended-instrument-capabilities) contains this development candidate; select an immutable release tag or commit when it is published.
-
+Register the selected factories explicitly. See the [alpha.3 integration handoff](https://github.com/josh-hemphill/instrument-components/blob/latest/docs/releases/0.4.0-alpha.3/INTEGRATION.md)
+for the package versions, application checks and release evidence.
 
 Models and aliases are passive hints carried forward from main commit
 `5eb92b17f775d326e5a3542ee40855b156321745`: SDG2042X, SDS1104X-E, SPD3303X, SSA3021X.
 See `provenance/identities.json` for every manufacturer alias and the source
 resolution, and `provenance/source.json` for frozen source hashes. A hint is not
-a claim that every listed model implements these commands. Suspicious inherited
-identities, including Keithley's E36312A hint, are preserved as unvalidated data.
+a claim that every listed model implements these commands.
 
 Applications explicitly register `sync_factories` / `native_factories` in Rust,
 or `Drivers.Factories` / `Drivers.NativeFactories` in C#. Connector ownership,
 serialization, cancellation, recovery and class views use the public SDK. No
 runtime assembly loading, reflection activation, or core registry installation
 is required. Multiple class views share the same opened handle. Factories have
-one canonical identity for equivalent aliases; the 2602B is one DMM+PSU factory.
+one canonical identity for equivalent aliases.
 
 Supported channel IDs are inherited hints, not complete physical inventories.
 Supply and generator outputs are unknown by default: metadata channel count and
@@ -42,9 +40,7 @@ It never implies reset. DMM/counter/power-meter output-off is a no-op for their
 modeled outputs. Temperature results default to Unknown physical units, also
 through Read/Fetch; no Celsius assumption or unit configuration command is sent.
 Generic remote-sense enable/disable maps Internal to OFF and External to ON,
-following the legacy source documentation. N6705 sense remains unsupported.
-DMM6500 ranged measurements explicitly preserve the old generic wire commands;
-this source-derived behavior still requires device evidence.
+following the legacy source documentation.
 
 `profiles.json` is the production wire plan. `cases.json` is a separately
 specified golden traffic/value corpus; its generation never reads production
@@ -53,7 +49,7 @@ plans. Generated Rust/C# files contain static data and require no runtime JSON.
 `provenance/source/` is historical audit evidence, excluded from production
 packages. The SDK TestKit and Tokio consumers are development-only dependencies.
 
-The previous 0.2.0-alpha.1 SDK and driver packages are available on crates.io and NuGet. The release workflow tests fresh public-package consumers on Linux/Windows x64 and .NET 8/10.
+The alpha.3 release passed fresh public-package consumer tests on Linux and Windows x64 with .NET 8 and 10.
 
 For pre-publication development, CI also uses checksummed release-form SDK archives from
 a pinned main workflow. The consumer job checks out only this repository and
@@ -73,6 +69,9 @@ Use a `ConnectionBinding` containing the canonical driver ID, exact endpoint and
 
 The committed exact wire cases now execute through endpoint bindings, including sparse channel IDs, per-operation transport failures and closed-handle checks. Source evidence remains distinct from physical evidence. All model hints in this repository are in initial scope; physical validation is pending.
 
-## Release history and current candidate
+## Release verification
 
-The published 0.3.0-alpha.1 distribution predates this candidate. Published0.4.0-alpha.1 is the prior baseline. The0.4.0-alpha.2 candidate refreshes the exact matching SDK; consult its versioned release for actual availability. The 0.2 exclusions and historical proof records above describe that earlier release. New device additions remain hardware-unvalidated and require explicit commissioning/configuration. Core production packages do not bundle this driver. Release workflows run Windows/Linux x64 and .NET 8/10 package consumers; the Keysight release runs the final all-five public composition gate.
+The alpha.3 packages use the exact matching SDK. The
+[five-vendor public composition](https://github.com/josh-hemphill/instrument-components-keysight/actions/runs/48018322119)
+executed the released drivers together. Model and operation support still
+depends on the configured endpoint and transport.
