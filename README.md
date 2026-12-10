@@ -1,16 +1,18 @@
 # Instrument Components Siglent drivers
 
+This source builds the **0.4.0-alpha.4** prerelease with the matching SDK. Physical hardware verification remains pending. [Alpha.4 integration and commissioning](https://github.com/josh-hemphill/instrument-components/blob/v0.4.0-alpha.4/docs/releases/0.4.0-alpha.4/INTEGRATION.md)
+
 **0.4.0-alpha.3** is published for Rust and .NET. Use the matching Instrument
 Components SDK. Physical hardware verification is pending. [GitHub prerelease](https://github.com/josh-hemphill/instrument-components-siglent/releases/tag/driver-v0.4.0-alpha.3)
 
-## Install the published preview
+## Install alpha.4 when published
 
 ```sh
-cargo add instrument-driver-siglent@=0.4.0-alpha.3
-dotnet add package InstrumentComponents.Drivers.Siglent --version "[0.4.0-alpha.3]"
+cargo add instrument-driver-siglent@=0.4.0-alpha.4
+dotnet add package InstrumentComponents.Drivers.Siglent --version "[0.4.0-alpha.4]"
 ```
 
-Register the selected factories explicitly. See the [alpha.3 integration handoff](https://github.com/josh-hemphill/instrument-components/blob/latest/docs/releases/0.4.0-alpha.3/INTEGRATION.md)
+Register the selected factories explicitly. See the [alpha.4 integration handoff](https://github.com/josh-hemphill/instrument-components/blob/latest/docs/releases/0.4.0-alpha.4/INTEGRATION.md)
 for the package versions, application checks and release evidence.
 
 Models and aliases are passive hints carried forward from main commit
@@ -71,7 +73,7 @@ The committed exact wire cases now execute through endpoint bindings, including 
 
 ## Release verification
 
-The alpha.3 packages use the exact matching SDK. The
+Use the exact matching SDK version. The
 [five-vendor public composition](https://github.com/josh-hemphill/instrument-components-keysight/actions/runs/48018322119)
 executed the released drivers together. Model and operation support still
 depends on the configured endpoint and transport.
