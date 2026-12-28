@@ -1,14 +1,14 @@
 # Instrument Components Siglent drivers
 
-**0.4.0-alpha.4** is published for Rust and .NET. Use the matching **0.4.0-alpha.4** Instrument Components SDK. Physical hardware verification remains pending.
+**0.4.0-alpha.5** is published for Rust and .NET. Use the matching **0.4.0-alpha.5** Instrument Components SDK. Physical hardware verification remains pending.
 
-[Driver prerelease](https://github.com/josh-hemphill/instrument-components-siglent/releases/tag/driver-v0.4.0-alpha.4) · [SDK integration and commissioning](https://github.com/josh-hemphill/instrument-components/blob/v0.4.0-alpha.4/docs/releases/0.4.0-alpha.4/INTEGRATION.md)
+[Driver prerelease](https://github.com/josh-hemphill/instrument-components-siglent/releases/tag/driver-v0.4.0-alpha.5) · [SDK integration and commissioning](https://github.com/josh-hemphill/instrument-components/blob/v0.4.0-alpha.5/docs/releases/0.4.0-alpha.5/INTEGRATION.md)
 
 ## Install the published preview
 
 ```sh
-cargo add instrument-driver-siglent@=0.4.0-alpha.4
-dotnet add package InstrumentComponents.Drivers.Siglent --version "[0.4.0-alpha.4]"
+cargo add instrument-driver-siglent@=0.4.0-alpha.5
+dotnet add package InstrumentComponents.Drivers.Siglent --version "[0.4.0-alpha.5]"
 ```
 
 Register the selected factories explicitly.
